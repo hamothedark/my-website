@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Shield | حمو المظلم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* خلفية متحركة فخمة */
+body {
+  margin:0;
+    font-family: monospace;
+      overflow-x:hidden;
+        background: linear-gradient(120deg, #0f0f0f, #000022, #0f0f0f);
+          background-size: 400% 400%;
+            animation: bgAnimate 15s ease infinite;
+              color:#00ff9c;
+              }
+              @keyframes bgAnimate {
+                0%{background-position:0% 50%}
+                  50%{background-position:100% 50%}
+                    100%{background-position:0% 50%}
+                    }
+
+                    /* الترحيب */
+                    #welcome {
+                      font-size:16px; 
+                        color:#00ff9c;
+                          text-shadow:0 0 8px #00ff9c;
+                            margin-bottom:15px;
+                              text-align:center;
+                              }
+
+                              /* الحاوية والكروت */
+                              .container {
+                                max-width:95%;
+                                  margin:20px auto;
+                                    padding:10px;
+                                    }
+                                    .card {
+                                      background:rgba(0,0,0,.65);
+                                        border:1px solid #00ff9c;
+                                          border-radius:12px;
+                                            box-shadow:0 0 20px rgba(0,255,156,.15);
+                                              padding:15px;
+                                                margin-bottom:15px;
+                                                  transform:translateY(15px);
+                                                    opacity:0;
+                                                      animation: rise .8s forwards;
+                                                      }
+                                                      @keyframes rise {to{transform:none; opacity:1}}
+
+                                                      /* الأزرار */
+                                                      button {
+                                                        width:100%;
+                                                          padding:12px;
+                                                            margin-top:10px;
+                                                              background:#000;
+                                                                color:#00ff9c;
+                                                                  border:1px solid #00ff9c;
+                                                                    border-radius:8px;
+                                                                      font-size:16px;
+                                                                        cursor:pointer;
+                                                                          transition:.3s;
+                                                                          }
+                                                                          button:hover {
+                                                                            background:#00ff9c;
+                                                                              color:#000;
+                                                                                box-shadow:0 0 15px #00ff9c;
+                                                                                }
+
+                                                                                /* النصوص ومربعات الإدخال */
+                                                                                textarea,input {
+                                                                                  width:100%;
+                                                                                    background:#000;
+                                                                                      color:#00ff9c;
+                                                                                        border:1px solid #00ff9c;
+                                                                                          border-radius:8px;
+                                                                                            padding:10px;
+                                                                                              margin-top:10px;
+                                                                                                font-family: monospace;
+                                                                                                  font-size:14px;
+                                                                                                    box-sizing:border-box;
+                                                                                                    }
+
+                                                                                                    /* صف الأزرار */
+                                                                                                    .row {
+                                                                                                      display:grid;
+                                                                                                        grid-template-columns:1fr 1fr 1fr;
+                                                                                                          gap:8px;
+                                                                                                          }
+                                                                                                          @media(max-width:600px){.row{grid-template-columns:1fr}}
+
+                                                                                                          .small {color:#7fffd4; font-size:12px}
+                                                                                                          .error {color:#ff4d4d; font-size:12px}
+                                                                                                          .hidden {display:none}
+
+                                                                                                          /* رسالة النجاح */
+                                                                                                          #successMsg {
+                                                                                                            display:none;
+                                                                                                              background:#00ff9c;
+                                                                                                                color:#000;
+                                                                                                                  padding:12px;
+                                                                                                                    border-radius:10px;
+                                                                                                                      text-align:center;
+                                                                                                                        font-weight:bold;
+                                                                                                                          margin-top:15px;
+                                                                                                                            font-size:16px;
+                                                                                                                            }
+                                                                                                                            </style>
+                                                                                                                            </head>
+
+                                                                                                                            <body>
+
+                                                                                                                            <div class="container">
+
+                                                                                                                              <!-- ترحيب -->
+                                                                                                                                <div class="card">
+                                                                                                                                    <h1 id="welcome">مرحبًا بيك في عالم حمو لمحاربة الابتزاز</h1>
+                                                                                                                                        <button onclick="enter()">دخول النظام</button>
+                                                                                                                                          </div>
+
+                                                                                                                                            <!-- نموذج الشكوى -->
+                                                                                                                                              <div class="card hidden" id="formCard">
+                                                                                                                                                  <h2 style="font-size:16px;">📩 إرسال شكوى لحمو</h2>
+
+                                                                                                                                                      <form id="complaintForm">
+                                                                                                                                                            <textarea name="complaint" rows="5" placeholder="اكتب الشكوى هنا..." required oninput="showPhone()"></textarea>
+
+                                                                                                                                                                  <div id="phoneBox" class="hidden">
+                                                                                                                                                                          <p class="small">برجاء اكتب رقم هاتفك للتواصل (11 رقم صحيح)</p>
+                                                                                                                                                                                  <input type="text" name="phone" id="phone" placeholder="01XXXXXXXXX">
+                                                                                                                                                                                          <div id="err" class="error"></div>
+                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                      <div id="fileBox">
+                                                                                                                                                                                                              <p class="small">إذا يوجد صورة للإثبات فارسل صورة</p>
+                                                                                                                                                                                                                      <input type="file" name="attachment" accept="image/*">
+                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                  <button type="submit">إرسال الشكوى</button>
+                                                                                                                                                                                                                                      </form>
+
+                                                                                                                                                                                                                                          <div id="successMsg">✅ تم إرسال الرسالة لحمو، انتظر التواصل معك</div>
+                                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                              <!-- أزرار التواصل -->
+                                                                                                                                                                                                                                                <div class="card hidden" id="contactCard">
+                                                                                                                                                                                                                                                    <h2 style="font-size:16px;">📞 تواصل مباشر</h2>
+                                                                                                                                                                                                                                                        <div class="row">
+                                                                                                                                                                                                                                                              <button onclick="openTG()">تلجرام</button>
+                                                                                                                                                                                                                                                                    <button onclick="openWA()">واتساب</button>
+                                                                                                                                                                                                                                                                          <button onclick="openMail()">البريد</button>
+                                                                                                                                                                                                                                                                              </div>
+                                                                                                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                                                                                                <script>
+                                                                                                                                                                                                                                                                                function enter() {
+                                                                                                                                                                                                                                                                                  document.getElementById('formCard').classList.remove('hidden');
+                                                                                                                                                                                                                                                                                    document.getElementById('contactCard').classList.remove('hidden');
+                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                    function showPhone() {
+                                                                                                                                                                                                                                                                                      document.getElementById('phoneBox').classList.remove('hidden');
+                                                                                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                                                                                      function validatePhone(value) {
+                                                                                                                                                                                                                                                                                        return /^\d{11}$/.test(value);
+                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                        function openTG() { window.open('https://t.me/VlP_1x','_blank'); }
+                                                                                                                                                                                                                                                                                        function openWA() { window.open('https://wa.me/201221605269','_blank'); }
+                                                                                                                                                                                                                                                                                        function openMail() { window.open('mailto:hamothedark@gmail.com','_blank'); }
+
+                                                                                                                                                                                                                                                                                        document.getElementById('complaintForm').addEventListener('submit', function(e){
+                                                                                                                                                                                                                                                                                          e.preventDefault(); // منع إعادة تحميل الصفحة
+
+                                                                                                                                                                                                                                                                                            const phoneInput = document.getElementById('phone');
+                                                                                                                                                                                                                                                                                              const phone = phoneInput.value;
+                                                                                                                                                                                                                                                                                                const error = document.getElementById('err');
+
+                                                                                                                                                                                                                                                                                                  if(!validatePhone(phone)){
+                                                                                                                                                                                                                                                                                                      error.textContent = "❌ رقم الهاتف لازم يكون 11 رقم صحيح";
+                                                                                                                                                                                                                                                                                                          return;
+                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                              error.textContent = "";
+
+                                                                                                                                                                                                                                                                                                                const formData = new FormData(this);
+
+                                                                                                                                                                                                                                                                                                                  fetch("https://formspree.io/f/mjggdevj", {
+                                                                                                                                                                                                                                                                                                                      method: "POST",
+                                                                                                                                                                                                                                                                                                                          body: formData,
+                                                                                                                                                                                                                                                                                                                              headers: {'Accept': 'application/json'}
+                                                                                                                                                                                                                                                                                                                                }).then(response => {
+                                                                                                                                                                                                                                                                                                                                    if(response.ok){
+                                                                                                                                                                                                                                                                                                                                          document.getElementById('complaintForm').style.display = 'none';
+                                                                                                                                                                                                                                                                                                                                                document.getElementById('successMsg').style.display = 'block';
+                                                                                                                                                                                                                                                                                                                                                    } else {
+                                                                                                                                                                                                                                                                                                                                                          alert("❌ حدث خطأ، حاول مرة أخرى");
+                                                                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                                                                                }).catch(err=>{
+                                                                                                                                                                                                                                                                                                                                                                    alert("❌ حدث خطأ، تحقق من اتصالك بالإنترنت");
+                                                                                                                                                                                                                                                                                                                                                                      });
+                                                                                                                                                                                                                                                                                                                                                                      });
+                                                                                                                                                                                                                                                                                                                                                                      </script>
+
+                                                                                                                                                                                                                                                                                                                                                                      </body>
+                                                                                                                                                                                                                                                                                                                                                                      </html>
